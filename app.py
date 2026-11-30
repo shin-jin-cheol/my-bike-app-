@@ -87,14 +87,6 @@ footer { visibility: hidden; }
 [data-testid="stButton"] button *, [data-testid="stLinkButton"] a * {
   white-space:normal !important; overflow:visible !important; text-overflow:clip !important; word-break:keep-all; line-height:1.35; }
 
-/* theme (instead of .streamlit/config.toml) */
-.stApp { background:#F5F7F6; color:#17212B; }
-[data-testid="stToolbar"] { display:none; }
-[data-testid="stBaseButton-primary"] { background-color:#16734B !important; border-color:#16734B !important; color:#fff !important; }
-[data-testid="stBaseButton-primary"]:hover { background-color:#0F5A3A !important; border-color:#0F5A3A !important; }
-[data-testid="stCheckbox"] label:has(input:checked) > span:first-child { background-color:#16734B !important; border-color:#16734B !important; }
-[data-testid="stTextInput"] div:focus-within { border-color:#16734B; }
-
 /* sidebar */
 section[data-testid="stSidebar"] { background:#fff; border-right:1px solid #E4E9E6; }
 .refresh-warn { color:#D93025; font-size:.86rem; font-weight:700; line-height:1.6; margin:6px 0 4px; }
