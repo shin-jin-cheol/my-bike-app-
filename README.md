@@ -10,11 +10,11 @@
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-Copy-Item .streamlit/secrets.toml.example .streamlit/secrets.toml   # 인증키 입력
+Copy-Item .env.example .env   # = 뒤에 인증키를 붙인다
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
 ## 배포 (Streamlit Community Cloud)
 
 Main file path는 `app.py`, Advanced settings의 Secrets에 `SEOUL_API_KEY = "발급받은 인증키"`를 입력합니다.
-인증키 파일(`.streamlit/secrets.toml`)은 Git에 올리지 않습니다.
+인증키 파일(`.env`)은 `.gitignore`에 들어 있어 GitHub에 올라가지 않습니다.

@@ -4,6 +4,7 @@ from datetime import datetime, timezone, timedelta
 
 import pandas as pd
 import streamlit as st
+from dotenv import load_dotenv
 
 from bike_api import BikeAPIError, fetch_stations
 from station_map import show_station_map
@@ -12,17 +13,19 @@ import ui
 st.set_page_config(page_title="SEOUL 따릉이 NAV", page_icon=str(Path(__file__).with_name("blank_icon.png")), layout="wide")
 ui.inject_css()
 
-api_key = os.environ.get("SEOUL_API_KEY", "").strip()
+# 로컬: .env 의 값을 환경변수로 읽는다. 배포: Streamlit Secrets 값이 환경변수로 설정된다.
+load_dotenv(Path(__file__).parent / ".env")
+api_key = os.getenv("SEOUL_API_KEY", "").strip()
 if not api_key:
     try:
         api_key = str(st.secrets.get("SEOUL_API_KEY", "")).strip()
     except FileNotFoundError:
         pass
-if not api_key or api_key == "YOUR_API_KEY":
+if not api_key:
     ui.header()
-    st.info("API 키 설정이 필요합니다. 앱 폴더의 .streamlit/secrets.toml에 서울시 인증키를 입력하세요.")
-    st.code('SEOUL_API_KEY = "발급받은 인증키"', language="toml")
-    st.caption("키를 저장한 뒤 앱을 새로고침하세요. 자세한 실행 방법은 README.md에 있습니다.")
+    st.info("API 키 설정이 필요합니다. 앱 폴더의 .env 파일에 서울시 인증키를 입력하세요.")
+    st.code("SEOUL_API_KEY=발급받은인증키", language="bash")
+    st.caption(".env.example 을 .env 로 복사해 = 뒤에 키를 붙이고, 앱을 새로고침하세요.")
     st.stop()
 
 
